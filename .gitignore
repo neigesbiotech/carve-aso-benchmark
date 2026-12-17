@@ -1,0 +1,25 @@
+# Python bytecode & tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Optional user-downloaded upstream source files for raw dataset re-audits
+aso_atlas.pkl
+in_vitro_inhibition.parquet
+hwang_2024_1.csv
+hwang_2024_1.csv.gz
+downloads/
+*.tmp

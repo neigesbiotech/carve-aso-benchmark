@@ -1,0 +1,22 @@
+# Gradual-unfreezing schedule for ASOCompass (offline Uni-Mol2 + RiNALMo-giga)
+0:
+    - pred_head.*
+    - aso_repr_projection.*
+    - chem_projection.*
+    - transfection_method_embedder.*
+    - gene_emb_projection.*
+    - cell_projection.*
+    - missing_gene_emb.*
+    - missing_cvcl_emb.*
+    - aso_feature_combiner.*
+    - vienna_feature_head.*
+
+3:
+    - ^lm\.transformer\.final_layer_norm(\..*)?$
+    - ^lm\.transformer\.blocks\.(31|32)(\..*)?$
+
+5:
+    - ^lm\.transformer\.blocks\.(29|30)(\..*)?$
+
+8:
+    - ^lm\.transformer\.blocks\.(25|26|27|28)(\..*)?$

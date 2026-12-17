@@ -1,0 +1,52 @@
+name: Verify Benchmark Reproducibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Checksums & Table/Figure Reproduction (CPU)
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: ""
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify benchmark data SHA-256 checksums
+        run: sha256sum -c CHECKSUMS.sha256
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install minimal CPU dependencies
+        run: pip install -r requirements.txt
+
+      - name: Test table comparison
+        run: python -B -m unittest discover -s tests
+
+      - name: Recompute benchmark tables & statistical tests
+        run: python -B scripts/evaluate_h2h_stats.py
+
+      - name: Verify table reproduction
+        run: |
+          git diff --exit-code -- outputs/reproduced_tables.md
+          git show HEAD:outputs/reproduced_tables.json > "$RUNNER_TEMP/reproduced_tables.json"
+          python -B scripts/compare_reproduced_tables.py "$RUNNER_TEMP/reproduced_tables.json" outputs/reproduced_tables.json
+
+      - name: Regenerate publication Figures 1-5
+        run: python -B scripts/plot_figures.py
+
+      - name: Verify offline Track 2 & Track 3 audit summaries
+        run: |
+          python -B scripts/audit_atlas2_dedup.py --summary-only
+          python -B scripts/curate_track3_oligogym.py --summary-only

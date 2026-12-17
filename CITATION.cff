@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this benchmark suite, split manifests, leakage audits, or prediction tables, please cite the accompanying paper below. Code and comparator protocols are licensed under Apache-2.0; Neiges-authored manifests and prediction tables are licensed under CC-BY-4.0."
+title: "CARVE ASO Benchmark & Evaluation Suite"
+type: software
+license: Apache-2.0
+authors:
+  - family-names: Paun
+    given-names: Radu Alexandru
+    email: alex.paun@neigesbiotech.com
+    affiliation: "Neiges Biotechnologies Inc., Montreal, QC, Canada"
+preferred-citation:
+  type: article
+  title: "CARVE: A Chemistry- and Accessibility-Resolved Virtual Evaluator Outperforms 650M-Parameter RNA Foundation Models for Antisense Oligonucleotide Prioritization"
+  authors:
+    - family-names: Paun
+      given-names: Radu Alexandru
+      email: alex.paun@neigesbiotech.com
+      affiliation: "Neiges Biotechnologies Inc., Montreal, QC, Canada"
+  year: 2026
